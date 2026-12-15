@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的工具</title>
+<meta name="description" content="单页在线工具箱：编码解码、文本处理、开发工具等，全部在浏览器本地完成，输入不上传。">
+<meta name="theme-color" content="#ffffff">
+<!-- 只允许加载本文件夹内的资源：禁止一切网络连接、外链、表单提交与插件
+     （file: 是给双击打开的本地页面用的；connect-src 'none' 直接掐断 fetch / XHR / WebSocket / sendBeacon） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data: blob: file:; font-src 'self' data: blob: file:; media-src 'self' blob: data: file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="工具分类">
+    <div class="sidebar__head">
+      <a class="brand" href="#/">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__name">我的工具</span>
+      </a>
+      <button class="icon-btn only-mobile sidebar__close" id="navCloseBtn" type="button" title="关闭分类" aria-label="关闭分类">×</button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar__foot">
+      <span class="dot" aria-hidden="true"></span>
+      纯本地处理 · 不保存输入
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" type="button" title="打开分类" aria-label="打开分类">☰</button>
+      <div class="search">
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" class="search__input" type="search" placeholder="搜索工具…" title="搜索工具（Ctrl+K 唤出命令面板）" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="paletteBtn" type="button" title="命令面板 (Ctrl+K)" aria-label="命令面板">
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" title="切换深色 / 浅色" aria-label="切换主题">◐</button>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__scrim" data-close="1"></div>
+  <div class="palette__box" role="dialog" aria-modal="true" aria-label="命令面板">
+    <input id="paletteInput" class="palette__input" type="text" placeholder="输入工具名或关键词…" autocomplete="off" spellcheck="false">
+    <ul id="paletteList" class="palette__list"></ul>
+    <div class="palette__hint"><kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 打开 · <kbd>Esc</kbd> 关闭</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 骨架：顺序即依赖顺序（传统 script，无 module，保证 file:// 双击可用） -->
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/registry.js"></script>
+<script src="assets/js/data/categories.js"></script>
+<script src="assets/js/core/router.js"></script>
+<script src="assets/js/core/ui.js"></script>
+
+<!-- 工具：加一个工具就在这里加一行，顺序无所谓（必须在 app.js 之前） -->
+<script src="assets/js/tools/json-format.js"></script>
+<script src="assets/js/tools/timestamp.js"></script>
+<script src="assets/js/tools/base64.js"></script>
+<script src="assets/js/tools/image-watermark.js"></script>
+<script src="assets/js/tools/image-compress.js"></script>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
